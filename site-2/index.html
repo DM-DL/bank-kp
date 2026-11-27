@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» — офіційна історія банку, банківська ліцензія НБУ № 26 від 25.12.1992, екосистема CAPIbank та участь у платіжних системах.">
+  <meta name="robots" content="index, follow">
+  <title>ІСТОРІЯ БАНКУ — АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» · CAPIbank</title>
+  <link rel="icon" href="images/buc_logo_bn.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Zero-FOUC ініціалізація теми до першого рендеру сторінки -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('buc-capi-theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного змісту</a>
+
+  <!-- Спільні SVG-градієнти фірмових дуотонних іконок CAPIbank (#8EC5FC -> #A9DEB8 -> #B5E441) -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="capi-frost-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8EC5FC"/>
+        <stop offset="52%" stop-color="#A9DEB8"/>
+        <stop offset="100%" stop-color="#B5E441"/>
+      </linearGradient>
+      <linearGradient id="capi-frost-soft" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#B5E441" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#8EC5FC" stop-opacity="0.72"/>
+      </linearGradient>
+      <linearGradient id="capi-glass-layer" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+        <stop offset="100%" stop-color="#A0C2DB" stop-opacity="0.34"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       СЦЕНА 1: Службовий мікро-рядок + Плаваюча екосистемна шапка (CAPI Console)
+       ====================================================================== -->
+  <div class="micro-bar">
+    <div class="container micro-bar__inner">
+      <nav class="micro-bar__links" aria-label="Службові розділи">
+        <a href="/uk/zvernennia-hromadian.html">ЗВЕРНЕННЯ ГРОМАДЯН</a>
+        <a href="/uk/fhvfo.html">ФГВФО</a>
+        <a href="/uk/komplayens-kontrol.html">КОМПЛАЄНС</a>
+      </nav>
+      <ul class="micro-bar__contacts">
+        <li><a href="tel:0800210804" class="tnum">0 (800) 210 804</a></li>
+        <li><a href="tel:+380443643526" class="tnum">+38 (044) 364 35 26</a> <span class="micro-note">(із-за кордону)</span></li>
+        <li><a href="mailto:office@buc.com.ua">office@buc.com.ua</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <header class="floating-header" id="site-header">
+    <div class="container">
+      <div class="capi-console">
+        <a href="/" class="brand-pod" aria-label="АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» — на головну">
+          <img src="images/buk_logo.png" alt="АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ»" height="30">
+        </a>
+
+        <nav class="primary-nav" aria-label="Головна навігація">
+          <ul class="primary-nav__list">
+            <li class="nav-item has-mega">
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-private">
+                <span>Приватним</span>
+                <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="mega-card" id="mega-private" hidden>
+                <div class="mega-card__grid">
+                  <div>
+                    <div class="mega-card__label">ПРИВАТНИМ КЛІЄНТАМ</div>
+                    <ul class="mega-links">
+                      <li><a href="/uk/rko.html">Платіжні послуги</a></li>
+                      <li class="sub-accordion">
+                        <button type="button" class="sub-accordion__trigger" aria-expanded="false">
+                          <span>Платіжні картки</span>
+                          <span class="acc-chev" aria-hidden="true">›</span>
+                        </button>
+                        <div class="sub-accordion__body">
+                          <ul>
+                            <li><a href="/uk/platizhni-kartky/pryvatni-kartky.html">Приватні картки</a></li>
+                            <li><a href="/uk/platizhni-kartky/zarplatni-kartky.html">Зарплатні картки</a></li>
+                            <li><a href="/uk/platizhni-kartky/kartky-dlia-vkladnykiv.html">Картки для вкладників</a></li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li><a href="/uk/mobilnyi-dodatok-capibank.html">Мобільний додаток «CAPIbank»</a></li>
+                      <li><a href="/uk/hotivkovyi-kredyt.html">Кредити</a></li>
+                      <li><a href="/uk/depozyty.html">Депозити</a></li>
+                      <li><a href="/uk/tsinni-papery.html">Операції з цінними паперами</a></li>
+                      <li><a href="/uk/orenda-indyvidualnykh-seifiv.html">Оренда індивідуальних сейфів</a></li>
+                      <li><a href="/uk/strakhuvannia.html">Страхування</a></li>
+                      <li><a href="/uk/applepay.html">Apple Pay</a></li>
+                      <li><a href="/uk/google-pay.html">Google Pay</a></li>
+                      <li><a href="/uk/garmin-pay.html">Garmin Pay</a></li>
+                      <li><a href="/uk/swatchpay.html">SwatchPay</a></li>
+                      <li><a href="/uk/dokumenty.html">Документи (публічні пропозиції, тарифи, тощо)</a></li>
+                      <li><a href="/uk/znaisvoipravakredyty.html">#ЗнайСвоїПрава_Кредити</a></li>
+                      <li><a href="/uk/znaisvoipravakredyty-2.html">#ЗнайСвоїПрава_Страхування</a></li>
+                    </ul>
+                  </div>
+                  <div class="mega-card__media">
+                    <img src="images/bd89802749dfd590448b38c27896f0a0.jpg" alt="Послуги для приватних клієнтів" width="640" height="384" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item has-mega">
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-business">
+                <span>Бізнесу</span>
+                <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="mega-card" id="mega-business" hidden>
+                <div class="mega-card__grid">
+                  <div>
+                    <div class="mega-card__label">БІЗНЕС КЛІЄНТАМ</div>
+                    <ul class="mega-links">
+                      <li><a href="/uk/zovnishnoekonomichna-diialnist.html">Зовнішньоекономічна діяльність</a></li>
+                      <li><a href="/uk/rozrakhunkovo-kasove-obsluhovuvannia.html">Розрахунково-касове обслуговування</a></li>
+                      <li><a href="/uk/deposite.html">Депозити</a></li>
+                      <li><a href="/uk/kredyty.html">Кредити</a></li>
+                      <li><a href="/uk/zarplatnyi-proekt.html">Зарплатний проект</a></li>
+                      <li><a href="/uk/bankivski-harantii.html">Банківські гарантії</a></li>
+                      <li><a href="/uk/tsinni-papery.html">Цінні папери</a></li>
+                      <li><a href="/uk/systema-kliyent-bank.html">Система «КЛІЄНТ-БАНК»</a></li>
+                      <li><a href="/uk/inkasatsiia.html">Інкасація</a></li>
+                      <li><a href="/uk/dokumenty-2.html">Документи (публічна пропозиція(оферта), тарифи, тощо)</a></li>
+                    </ul>
+                  </div>
+                  <div class="mega-card__media">
+                    <img src="images/background-check.jpg" alt="Послуги для бізнес-клієнтів" width="622" height="415" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a href="/uk/about.html" class="nav-link">Фінустановам</a>
+            </li>
+
+            <li class="nav-item has-mega">
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-online">
+                <span>On-line</span>
+                <svg class="nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="mega-card mega-card--compact" id="mega-online" hidden>
+                <div class="online-group">
+                  <span class="online-group__label">МОБІЛЬНИЙ ДОДАТОК</span>
+                  <a href="/uk/mega/capi-bank.html" class="online-item">
+                    <img src="images/logo_capi_2.png" alt="CAPIbank" width="18" height="20">
+                    <span>CAPIbank</span>
+                  </a>
+                </div>
+                <div class="online-group">
+                  <span class="online-group__label">ІНТЕРНЕТ БАНКІНГ</span>
+                  <a href="https://cb.buc.com.ua:7002/ifobsBuc" target="_blank" rel="noopener noreferrer" class="online-item">Для бізнесу (КЛІЄНТ-БАНК)</a>
+                </div>
+                <div class="online-group">
+                  <span class="online-group__label">ЧАТ-БОТ</span>
+                  <a href="https://t.me/UkrCapitalBankbot" target="_blank" rel="noopener noreferrer" class="online-item">Telegram</a>
+                  <a href="https://m.me/bank.ukrcapital" target="_blank" rel="noopener noreferrer" class="online-item">Facebook</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="console-actions">
+          <!-- Пошуковий squircle-тригер -->
+          <button type="button" class="sq-search-btn" id="drawer-open-search" aria-label="Пошук по сайту" title="Пошук (/)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <kbd class="kbd-slash">/</kbd>
+          </button>
+
+          <!-- Капсульний хаб 6 швидких сервісів -->
+          <div class="eco-hub">
+            <button type="button" class="btn-eco-hub" id="eco-trigger" aria-expanded="false" aria-controls="eco-dropdown">
+              <img src="images/logo_capi_2.png" alt="" width="15" height="17" class="eco-logo-mini" aria-hidden="true">
+              <span>Екосистема</span>
+              <span class="eco-badge tnum">6</span>
+            </button>
+            <div class="eco-dropdown" id="eco-dropdown" hidden>
+              <div class="eco-dropdown__title">КАНАЛИ ПЛАТФОРМИ CAPIBANK</div>
+              <a href="/uk/mega/capi-bank.html" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <img src="images/logo_capi_2.png" alt="" width="16" height="18" class="eco-logo-mini" aria-hidden="true">
+                <span>CAPIBank</span>
+                <span class="eco-chev" aria-hidden="true">↗</span>
+              </a>
+              <a href="https://cb.buc.com.ua:7002/ifobsBuc" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span>КЛІЄНТ-БАНК</span>
+                <span class="eco-chev" aria-hidden="true">↗</span>
+              </a>
+              <a href="/uk/kontakty.html" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span>РЕГІОНАЛЬНА МЕРЕЖА</span>
+                <span class="eco-chev" aria-hidden="true">↗</span>
+              </a>
+              <a href="https://t.me/UkrCapitalBankbot" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span>Telegram</span>
+                <span class="eco-chev" aria-hidden="true">↗</span>
+              </a>
+              <a href="https://m.me/bank.ukrcapital" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span>Facebook</span>
+                <span class="eco-chev" aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.youtube.com/@CapiBank" target="_blank" rel="noopener noreferrer" class="eco-link">
+                <span>YouTube</span>
+                <span class="eco-chev" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Помітний тактильний перемикач теми (Світла / Темна) -->
+          <div class="theme-switcher" role="group" aria-label="Перемикач теми оформлення">
+            <button type="button" class="theme-opt" data-theme-set="light" aria-pressed="false" title="Світла тема">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span class="theme-opt__text">Світла</span>
+            </button>
+            <button type="button" class="theme-opt is-active" data-theme-set="dark" aria-pressed="true" title="Темна тема">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span class="theme-opt__text">Темна</span>
+            </button>
+          </div>
+
+          <!-- Головна лаймова CTA-кнопка входу (високий контраст #061125 на #B5E441) -->
+          <button type="button" class="btn-capi-lime" id="drawer-open" aria-label="Клієнтський вхід та меню" aria-expanded="false" aria-controls="client-drawer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <span class="btn-label">Вхід</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="system-message-container" class="system-messages" aria-live="polite"></div>
+    </div>
+
+    <!-- ====================================================================
+         СЦЕНА 2: Перший екран — 4-модульний Bento «Від 1992 до CAPIbank»
+         ==================================================================== -->
+    <section class="hero-section" id="sec-overview">
+      <div class="container">
+        <div class="hero-bento">
+
+          <!-- Модуль 1 (7/12): H1 ІСТОРІЯ БАНКУ + дослівне 1-ше речення + 3 реєстрові індикатори -->
+          <article class="capi-card hero-card--main">
+            <div class="hero-top-row">
+              <nav class="breadcrumbs" aria-label="Навігаційний шлях">
+                <ol>
+                  <li><a href="/">Головна</a></li>
+                  <li aria-current="page">ІСТОРІЯ БАНКУ</li>
+                </ol>
+              </nav>
+              <span class="status-pill tnum"><span class="status-dot" aria-hidden="true"></span>Комерційний банк · Ліцензія № 26</span>
+            </div>
+
+            <h1 class="hero-h1">УКРАЇНСЬКИЙ КАПІТАЛ</h1>
+
+            <!-- Дослівне 1-ше речення історії -->
+            <p class="hero-lead">
+              АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» — український комерційний банк, зареєстрований Національним банком України 25 грудня 1992 року.</p>
+        </p>
+
+            <!-- Числові індикатори у фірмовій пластиці балансів додатку (велике ціле + менший індекс) -->
+            <div class="balance-metrics tnum">
+              <div class="b-metric">
+                <span class="b-metric__val">25.12<small>.1992</small></span>
+                <span class="b-metric__label">Реєстрація НБУ</span>
+              </div>
+              <div class="b-metric">
+                <span class="b-metric__val">№ 26<small> / безстр.</small></span>
+                <span class="b-metric__label">Банківська ліцензія</span>
+              </div>
+              <div class="b-metric">
+                <span class="b-metric__val">№ 138<small> / НБУ</small></span>
+                <span class="b-metric__label">Держреєстр банків</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Модуль 2 (5/12): Архітектурний медіа-модуль з реальним фото + скляна капсула якорів -->
+          <figure class="capi-card hero-card--media">
+            <img src="images/corporate_background.jpg" alt="АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ»" width="1200" height="799">
+            <figcaption class="media-glass-bar">
+              <a href="#sec-timeline">Хроніка</a>
+              <a href="#sec-license">Ліцензія</a>
+              <a href="#sec-members">Членство</a>
+              <a href="#sec-payments">Платежі</a>
+            </figcaption>
+          </figure>
+
+          <!-- Модуль 3 (6/12): Політика розумного консерватизму (frosted щит + дослівний 1-й абзац) -->
+          <article class="capi-card hero-card--principle">
+            <div class="card-icon-head">
+              <div class="frost-icon-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <path d="M20 4L33 9.5V19.5C33 27.6 27.4 33.9 20 36C12.6 33.9 7 27.6 7 19.5V9.5L20 4Z" fill="url(#capi-frost-grad)"/>
+                  <path d="M20 9L28.5 12.6V19.2C28.5 24.7 24.8 29 20 30.6V9Z" fill="url(#capi-glass-layer)"/>
+                  <path d="M15.2 20.2L18.4 23.4L25.2 16.6" stroke="#061125" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="capi-eyebrow">МІСІЯ БАНКУ</span>
+            </div>
+            <p class="principle-text">
+             Надання кожному клієнту комплексу сучасних банківських послуг, постійне вдосконалення бізнес-процесів та підвищення рівня сервісу. Робота з клієнтами будується на принципах довіри і взаємоповаги ділових інтересів.</p>
+          </article>
+
+          <!-- Модуль 4 (6/12): Фірмовий міст із додатком CAPIbank + Capibro-бейдж + дослівні 2-й і 3-й абзаци місії -->
+          <article class="capi-card hero-card--ecosystem">
+            <div class="eco-card-top">
+              <div class="eco-identity">
+                <div class="capi-monogram-badge">
+                  <img src="images/logo_capi_2.png" alt="CAPIbank" width="20" height="22">
+                </div>
+                <div>
+                  <span class="eco-kicker">МОБІЛЬНИЙ ЗАСТОСУНОК ТА ТЕХНОЛОГІЇ</span>
+                
+                </div>
+              </div>
+
+              <!-- Делікатна фірмова графічна емблема у стилі Capibro / Капі-карти (теплий бурштин + лайм) -->
+              <div class="capibro-emblem" aria-hidden="true" title="Екосистема CAPIbank">
+                <svg width="56" height="44" viewBox="0 0 64 48" fill="none">
+                  <rect x="2" y="4" width="60" height="40" rx="12" fill="#131E33" stroke="rgba(181,228,65,0.35)"/>
+                  <!-- Мінімалістичний силует капібари (Capibro) -->
+                  <path d="M14 38V24C14 16.5 18.5 12 26 12H31C35.8 12 39 14.8 39 19.5V22.5C39 25.5 36.8 27.5 33.8 27.5H28V38H14Z" fill="#FE9E53"/>
+                  <rect x="31" y="15.5" width="9" height="11" rx="4.5" fill="#BB5B30"/>
+                  <circle cx="25.5" cy="18.5" r="2.2" fill="#061125"/>
+                  <circle cx="26.1" cy="17.9" r="0.7" fill="#FFFFFF"/>
+                  <path d="M19 12.8L17.5 9.2L21.5 11.4" fill="#BB5B30"/>
+                  <!-- Фірмова лаймова Капі-карта в лапці -->
+                  <rect x="36" y="21" width="18" height="22" rx="4.5" transform="rotate(-8 36 21)" fill="#B5E441"/>
+                  <rect x="40" y="27" width="8" height="3.2" rx="1" transform="rotate(-8 40 27)" fill="#061125"/>
+                  <circle cx="48" cy="24" r="1.4" fill="#061125"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="eco-pills-row" aria-label="Цифрові сервіси банку">
+              <a href="/uk/mobilnyi-dodatok-capibank.html" class="eco-pill eco-pill--lime">CAPIbank</a>
+              <a href="/uk/applepay.html" class="eco-pill">ApplePay</a>
+              <a href="/uk/google-pay.html" class="eco-pill">Google Pay</a>
+              <a href="/uk/garmin-pay.html" class="eco-pill">Garmin Pay</a>
+              <a href="/uk/swatchpay.html" class="eco-pill">SwatchPay</a>
+              <a href="/uk/systema-kliyent-bank.html" class="eco-pill">КЛІЄНТ-БАНК</a>
+            </div>
+
+            <p class="eco-mission-text">
+              Банківські послуги та управління фінансами онлайн зі смартфона.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         СЦЕНА 3: Інтерактивна стрічка трансформації 1994—2020 (CAPI Milestone Feed)
+         ==================================================================== -->
+    <section class="page-section" id="sec-timeline">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="capi-eyebrow">ІСТОРІЯ БАНКУ</span>
+            <h2 class="section-h2">Ключові етапи становлення та розвитку</h2>
+          </div>
+
+          
+
+        <div class="feed-grid">
+          <article class="capi-card feed-item" data-group="geo">
+            <div class="feed-item__meta">
+              <span class="feed-date tnum">1994</span>
+              
+            </div>
+            <p>10 червня 1994 року в м. Києві була зареєстрована філія банку.</p>
+          </article>
+
+          <article class="capi-card feed-item" data-group="geo">
+            <div class="feed-item__meta">
+              <span class="feed-date tnum">1995</span>
+              
+            </div>
+            <p>26 вересня 1995 року головний офіс переведено до м. Київ.</p>
+          </article>
+
+          <article class="capi-card feed-item" data-group="geo">
+            <div class="feed-item__meta">
+              <span class="feed-date tnum">1996</span>
+            
+            </div>
+            <p>15 лютого 1996 року банк змінив свою назву на «Український капітал».</p>
+          </article>
+
+          <article class="capi-card feed-item" data-group="corp">
+            <div class="feed-item__meta">
+              <span class="feed-date tnum">2002</span>
+    
+            </div>
+            <p>28 січня 2002 року зареєстровано нову редакцію статуту та зміну назви банку «Український капітал» на Відкрите акціонерне товариство «Банк «Український капітал».</p>
+          </article>
+
+          <article class="capi-card feed-item" data-group="corp">
+            <div class="feed-item__meta">
+              <span class="feed-date tnum">2010</span>
+            </div>
+            <p>27 січня 2010 року назву банку було змінено на ПУБЛІЧНЕ АКЦІОНЕРНЕ ТОВАРИСТВО «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ».</p>
+          </article>
+
+          <article class="capi-card feed-item" data-group="corp">
+            <div class="feed-item__meta">
+              <span class="feed-date tnum">2019-2020</span>
+              </div>
+              <p class="panoramic-prose"> Зміна типу Банку з публічного акціонерного товариства на приватне акціонерне товариство, внесені зміни та нова редакція Статуту Банку погоджена Національним банком України.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         СЦЕНА 4: Статусне ядро «Ліцензія НБУ № 26 та ринкова репутація»
+         ==================================================================== -->
+    <section class="page-section" id="sec-license">
+      <div class="container">
+        <div class="license-core capi-card">
+          <div class="license-stamp">
+            <div class="frost-icon-box frost-icon-box--lg" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                <rect x="6" y="7" width="26" height="32" rx="7" fill="url(#capi-frost-grad)"/>
+                <rect x="13" y="4" width="12" height="6" rx="3" fill="url(#capi-glass-layer)"/>
+                <path d="M13 19H25M13 25H22" stroke="#061125" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="32" cy="31" r="8" fill="#B5E441" stroke="#061125" stroke-width="2"/>
+                <path d="M28.8 31.2L31 33.4L35.4 29" stroke="#061125" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="capi-eyebrow">ДЕРЖАВНИЙ РЕЄСТР БАНКІВ</span>
+            <div class="license-big tnum">Ліцензія № 26</div>
+            <div class="license-sub tnum">від 25.12.1992 · Реєстр № 138</div>
+            <span class="unlimited-pill"><span class="status-dot" aria-hidden="true"></span>Строк дії необмежений</span>
+          </div>
+
+          <div class="license-content">
+            <h2>Правова основа діяльності</h2>
+            <!-- Дослівний 3-й абзац -->
+            <p>
+              Банк здійснює комплексне обслуговування юридичних та фізичних осіб на підставі ліцензії відповідно до ст.47 Закону України «Про банки і банківську діяльність» та в рамках законодавства України.
+            </p>
+          
+          </div>
+        </div>
+
+        <!-- Капсульний банер репутації (переосмислення інфо-капсули зі Скріншота 3 додатку) -->
+        <aside class="reputation-capsule" aria-label="Ринкова позиція банку">
+          <div class="reputation-capsule__badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#061125" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <!-- Дослівний 4-й абзац -->
+          <p>
+            За роки роботи на фінансовому ринку АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» зарекомендував себе як розвинутий фінансово-економічний інститут, який чітко виконує свої зобов'язання перед партнерами, активно працює на всіх сегментах фінансового ринку.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         СЦЕНА 5: Модульна сітка членства 01–06 (рима з екраном «Інше» CAPIbank)
+         ==================================================================== -->
+    <section class="page-section" id="sec-members">
+      <div class="container">
+        <div class="section-header section-header--simple">
+          <div>
+            <span class="capi-eyebrow">ЧЛЕНСТВО</span>
+            <h2 class="section-h2">АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» <br/>є учасником:</h2>
+          </div>
+        </div>
+
+        <ul class="other-tiles-grid">
+          <li class="other-tile">
+            <div class="other-tile__top">
+              <div class="frost-icon-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <circle cx="19" cy="20" r="13" fill="url(#capi-frost-grad)"/>
+                  <ellipse cx="22" cy="20" rx="7" ry="13" fill="url(#capi-glass-layer)"/>
+                  <path d="M8 20H30" stroke="#061125" stroke-width="1.8" stroke-opacity="0.6"/>
+                </svg>
+              </div>
+              <span class="tile-index tnum">01</span>
+            </div>
+            <div class="other-tile__bottom">
+              <span class="tile-name"><a href="http://www.swift.com/" target="_blank" rel="noopener">SWIFT</a> з 2001 року</span>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </li>
+
+          <li class="other-tile">
+            <div class="other-tile__top">
+              <div class="frost-icon-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <rect x="6" y="18" width="8" height="16" rx="3" fill="url(#capi-frost-grad)"/>
+                  <rect x="16" y="11" width="8" height="23" rx="3" fill="url(#capi-frost-soft)"/>
+                  <rect x="26" y="6" width="8" height="28" rx="3" fill="url(#capi-glass-layer)"/>
+                </svg>
+              </div>
+              <span class="tile-index tnum">02</span>
+            </div>
+            <div class="other-tile__bottom">
+              <span class="tile-name"><a href="http://www.aust.com.ua/" target="_blank" rel="noopener">Асоціації «Українські фондові торгівці»</a></span>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </li>
+
+          <li class="other-tile">
+            <div class="other-tile__top">
+              <div class="frost-icon-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <rect x="7" y="14" width="26" height="20" rx="6" fill="url(#capi-frost-grad)"/>
+                  <path d="M14 14V11C14 7.7 16.7 5 20 5C23.3 5 26 7.7 26 11V14" stroke="#A9DEB8" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="20" cy="24" r="3.5" fill="url(#capi-glass-layer)"/>
+                </svg>
+              </div>
+              <span class="tile-index tnum">03</span>
+            </div>
+            <div class="other-tile__bottom">
+              <span class="tile-name"><a href="http://www.fg.gov.ua/" target="_blank" rel="noopener">Фонду гарантування вкладів фізичних осіб</a></span>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </li>
+
+          <li class="other-tile">
+            <div class="other-tile__top">
+              <div class="frost-icon-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <path d="M20 5L34 13H6L20 5Z" fill="url(#capi-frost-grad)"/>
+                  <rect x="9" y="16" width="5" height="14" rx="2" fill="url(#capi-frost-soft)"/>
+                  <rect x="17.5" y="16" width="5" height="14" rx="2" fill="url(#capi-glass-layer)"/>
+                  <rect x="26" y="16" width="5" height="14" rx="2" fill="url(#capi-frost-soft)"/>
+                  <rect x="6" y="32" width="28" height="4" rx="2" fill="url(#capi-frost-grad)"/>
+                </svg>
+              </div>
+              <span class="tile-index tnum">04</span>
+            </div>
+            <div class="other-tile__bottom">
+              <span class="tile-name"><a href="http://aub.org.ua/" target="_blank" rel="noopener">Асоціація українських банків</a></span>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </li>
+
+          <li class="other-tile">
+            <div class="other-tile__top">
+              <div class="frost-icon-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <circle cx="17" cy="14" r="7" fill="url(#capi-frost-grad)"/>
+                  <path d="M7 33C7 26.8 11.5 23 17 23C22.5 23 27 26.8 27 33" fill="url(#capi-frost-soft)"/>
+                  <circle cx="27" cy="24" r="6" fill="url(#capi-glass-layer)"/>
+                </svg>
+              </div>
+              <span class="tile-index tnum">05</span>
+            </div>
+            <div class="other-tile__bottom">
+              <span class="tile-name"><a href="http://www.pvbki.com/" target="_blank" rel="noopener">Першого всеукраїнського бюро кредитних історій</a></span>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </li>
+
+          <li class="other-tile">
+            <div class="other-tile__top">
+              <div class="frost-icon-box" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                  <rect x="7" y="7" width="20" height="26" rx="5" fill="url(#capi-frost-grad)"/>
+                  <rect x="15" y="11" width="18" height="22" rx="5" fill="url(#capi-glass-layer)"/>
+                  <path d="M20 19H28M20 24H26" stroke="#061125" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="tile-index tnum">06</span>
+            </div>
+            <div class="other-tile__bottom">
+              <span class="tile-name"><a href="https://www.pard.ua" target="_blank" rel="noopener">ПАРД</a></span>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         СЦЕНА 6: Двоярусний хаб «Платіжні системи та правовий регламент»
+         ==================================================================== -->
+    <section class="page-section page-section--last" id="sec-payments">
+      <div class="container">
+        <div class="section-header section-header--simple">
+          <div>
+            <span class="capi-eyebrow">ПЛАТІЖНІ СИСТЕМИ</span>
+          
+          </div>
+        </div>
+
+        <!-- 3 технологічні картки-паспорти платіжних систем -->
+        <div class="payments-grid">
+          <article class="capi-card ps-card">
+            <div class="ps-card__top">
+              <span class="ps-status"><span class="status-dot" aria-hidden="true"></span>Прямий учасник</span>
+              <span class="ps-date tnum">06.02.2006</span>
+            </div>
+            <h3>МПС «Visa»</h3>
+            <p class="ps-operator">
+              Visa International Service Association, юридична адреса компанії: 900 Метро Сентер Бульвар, Фостер Сіті, штат Каліфорнія, Сполучені Штати Америки 94404
+            </p>
+            <div class="ps-card__foot">
+              <p class="ps-reg">Реєстрація в НБУ у <a href="https://bank.gov.ua/ua/payments/payment-systems/e48247d63984aa482285bee70ff8e2b3" target="_blank" rel="noopener">реєстрі платіжної інфраструктури</a> від 06.02.2006</p>
+              <a href="https://bank.gov.ua/ua/payments/payment-systems/e48247d63984aa482285bee70ff8e2b3" target="_blank" rel="noopener" class="ps-btn">Запис у Реєстрі НБУ ↗</a>
+            </div>
+          </article>
+
+          <article class="capi-card ps-card">
+            <div class="ps-card__top">
+              <span class="ps-status"><span class="status-dot" aria-hidden="true"></span>Прямий учасник</span>
+              <span class="ps-date tnum">31.03.2021</span>
+            </div>
+            <h3>НПС «ПРОСТІР»</h3>
+            <p class="ps-operator">
+              Національний банк України, юридична адреса: Україна, вул. Інститутська, 9, м. Київ, 01601
+            </p>
+            <div class="ps-card__foot">
+              <p class="ps-reg">Реєстрація в НБУ у <a href="https://bank.gov.ua/ua/payments/payment-systems/5a46e3b7627a2082524cbcf6ba44c929" target="_blank" rel="noopener">реєстрі платіжної інфраструктури</a> від 31.03.2021</p>
+              <a href="https://bank.gov.ua/ua/payments/payment-systems/5a46e3b7627a2082524cbcf6ba44c929" target="_blank" rel="noopener" class="ps-btn">Запис у Реєстрі НБУ ↗</a>
+            </div>
+          </article>
+
+          <article class="capi-card ps-card">
+            <div class="ps-card__top">
+              <span class="ps-status"><span class="status-dot" aria-hidden="true"></span>Учасник СЕП НБУ</span>
+              <span class="ps-date tnum">08.02.2010</span>
+            </div>
+            <h3>Система електронних платежів (СЕП)</h3>
+            <p class="ps-operator">
+              Національний банк України, юридична адреса: Україна, вул. Інститутська, 9, м. Київ, 01601
+            </p>
+            <div class="ps-card__foot">
+              <p class="ps-reg">Реєстрація в НБУ у <a href="https://bank.gov.ua/ua/payments/payment-systems/15842cd0760c37197497d712a4a5c778" target="_blank" rel="noopener">реєстрі платіжної інфраструктури</a> від 08.02.2010</p>
+              <p class="ps-sep-note">Детальна інформація про <a href="https://bank.gov.ua/ua/payments/sep" target="_blank" rel="noopener">СЕП НБУ</a></p>
+              <a href="https://bank.gov.ua/ua/payments/payment-systems/15842cd0760c37197497d712a4a5c778" target="_blank" rel="noopener" class="ps-btn">Запис у Реєстрі НБУ ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ярус Б: Відкритий 3-блочний регламент за ЗУ № 1591-IX -->
+        <div class="reglament-panel capi-card">
+          <div class="reglament-panel__head">
+            <span class="capi-eyebrow">ПЛАТІЖНІ ОПЕРАЦІЇ</span>
+            <h3>Детальна інформація</h3>
+          </div>
+
+          <div class="reglament-grid">
+            <!-- Блок 1: Види платіжних інструментів + 3 squircle-плитки у стилі швидких дій CAPIbank -->
+            <article class="reg-block">
+              <h4>Види платіжних інструментів, які використовуються для ініціювання платіжних операцій</h4>
+              <p>Для ініціювання платіжних операцій можуть використовуватися види платіжних інструментів, передбачені статтею 34 Закону України «Про платіжні послуги»(30.06.2021р. № 1591-IX), а саме:</p>
+              <ul class="squircle-instruments">
+                <li>
+                  <span class="sq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14"/><polyline points="7 12 12 17 17 12"/><line x1="5" y1="21" x2="19" y2="21"/></svg>
+                  </span>
+                  <span>Прямий дебет</span>
+                </li>
+                <li>
+                  <span class="sq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V7"/><polyline points="7 12 12 7 17 12"/><line x1="5" y1="3" x2="19" y2="3"/></svg>
+                  </span>
+                  <span>Кредитовий трансфер</span>
+                </li>
+                <li>
+                  <span class="sq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  </span>
+                  <span>Електронні платіжні засоби</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Блок 2: Порядок та умови здійснення платіжних операцій -->
+            <article class="reg-block">
+              <h4>Порядок та умови здійснення платіжних операцій</h4>
+              <p>Передбачені ПУБЛІЧНОЮ ПРОПОЗИЦІЄЮ АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» НА УКЛАДАННЯ ДОГОВОРІВ ПРО КОМПЛЕКСНЕ БАНКІВСЬКЕ ОБСЛУГОВУВАННЯ ФІЗИЧНИХ ОСІБ, ПУБЛІЧНОЮ ПРОПОЗИЦІЄЮ (ОФЕРТА) АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» НА УКЛАДАННЯ ДОГОВОРІВ ПРО КОМПЛЕКСНЕ БАНКІВСЬКЕ ОБСЛУГОВУВАННЯ СУБ’ЄКТІВ ГОСПОДАРЮВАННЯ та тарифів, що зміщені на сайті банку за посиланнями:</p>
+              <div class="rko-cards">
+                <a href="https://www.ukrcapital.com.ua/uk/rko.html" target="_blank" rel="noopener" class="rko-card">
+                  <span>Публічна пропозиція · Фізичним особам</span>
+                  <small>https://www.ukrcapital.com.ua/uk/rko.html ↗</small>
+                </a>
+                <a href="https://www.ukrcapital.com.ua/uk/rozrakhunkovo-kasove-obsluhovuvannia.html" target="_blank" rel="noopener" class="rko-card">
+                  <span>Публічна пропозиція · Бізнесу (оферта)</span>
+                  <small>https://www.ukrcapital.com.ua/uk/rozrakhunkovo-kasove-obsluhovuvannia.html ↗</small>
+                </a>
+              </div>
+            </article>
+
+            <!-- Блок 3: Строки виконання + Верифікаційна капсула НБУ -->
+            <article class="reg-block reg-block--nbu">
+              <h4>Строки виконання платіжних операцій</h4>
+              <p>Передбачені ПУБЛІЧНОЮ ПРОПОЗИЦІЄЮ АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» НА УКЛАДАННЯ ДОГОВОРІВ ПРО КОМПЛЕКСНЕ БАНКІВСЬКЕ ОБСЛУГОВУВАННЯ ФІЗИЧНИХ ОСІБ, ПУБЛІЧНОЮ ПРОПОЗИЦІЄЮ (ОФЕРТА) АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» НА УКЛАДАННЯ ДОГОВОРІВ ПРО КОМПЛЕКСНЕ БАНКІВСЬКЕ ОБСЛУГОВУВАННЯ СУБ’ЄКТІВ ГОСПОДАРЮВАННЯ</p>
+
+              <div class="nbu-capsule">
+                <div class="nbu-capsule__dot" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#061125" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <span class="nbu-capsule__tag">ПЕРЕВІРКА В РЕЄСТРІ НБУ</span>
+                  <p>Інформацію з Реєстру платіжної інфраструктури про платіжні системи та учасників платіжних систем можливо перевірити на офіційній інтернет-сторінці Національного банку України за посиланням:</p>
+                  <a href="https://bank.gov.ua/ua/payments" target="_blank" rel="noopener" class="nbu-capsule__link">https://bank.gov.ua/ua/payments ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ЄДИНИЙ ПЛАТФОРМНИЙ ФУТЕР З ONE-CLICK РЕКВІЗИТАМИ
+       ====================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-channels" aria-label="Швидкі сервісні канали">
+        <a href="/uk/mega/capi-bank.html" target="_blank" rel="noopener noreferrer" class="footer-ch">
+          <img src="images/logo_capi_2.png" alt="" width="15" height="17" class="eco-logo-mini" aria-hidden="true">
+          <span>CAPIBank</span>
+        </a>
+        <a href="https://cb.buc.com.ua:7002/ifobsBuc" target="_blank" rel="noopener noreferrer" class="footer-ch">КЛІЄНТ-БАНК</a>
+        <a href="/uk/kontakty.html" target="_blank" rel="noopener noreferrer" class="footer-ch">РЕГІОНАЛЬНА МЕРЕЖА</a>
+        <a href="https://t.me/UkrCapitalBankbot" target="_blank" rel="noopener noreferrer" class="footer-ch">Telegram</a>
+        <a href="https://m.me/bank.ukrcapital" target="_blank" rel="noopener noreferrer" class="footer-ch">Facebook</a>
+        <a href="https://www.youtube.com/@CapiBank" target="_blank" rel="noopener noreferrer" class="footer-ch">YouTube</a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 class="footer-heading">КОНТАКТИ ТА РЕКВІЗИТИ</h3>
+          <div class="req-box">
+            <div class="req-box__bank">АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ»</div>
+            <ul class="req-list tnum">
+              <li>
+                <div class="req-info"><span>Код ID НБУ:</span><strong>320371</strong></div>
+                <button type="button" class="copy-sq" data-copy="320371" aria-label="Копіювати Код ID НБУ 320371">Копіювати</button>
+              </li>
+              <li>
+                <div class="req-info"><span>Код ЄДРПОУ:</span><strong>22868414</strong></div>
+                <button type="button" class="copy-sq" data-copy="22868414" aria-label="Копіювати Код ЄДРПОУ 22868414">Копіювати</button>
+              </li>
+              <li>
+                <div class="req-info"><span>№ свідоцтва платника ПДВ:</span><strong>100267316</strong></div>
+                <button type="button" class="copy-sq" data-copy="100267316" aria-label="Копіювати № свідоцтва ПДВ 100267316">Копіювати</button>
+              </li>
+              <li>
+                <div class="req-info"><span>ІПН платника ПДВ:</span><strong>228684126651</strong></div>
+                <button type="button" class="copy-sq" data-copy="228684126651" aria-label="Копіювати ІПН 228684126651">Копіювати</button>
+              </li>
+              <li>
+                <div class="req-info"><span>Ел.адреса НБУ:</span><strong>NBU_IYV</strong></div>
+                <button type="button" class="copy-sq" data-copy="NBU_IYV" aria-label="Копіювати Ел.адресу НБУ NBU_IYV">Копіювати</button>
+              </li>
+              <li>
+                <div class="req-info"><span>Адреса S.W.I.F.T.:</span><strong>UKCAUAUK</strong></div>
+                <button type="button" class="copy-sq" data-copy="UKCAUAUK" aria-label="Копіювати SWIFT UKCAUAUK">Копіювати</button>
+              </li>
+            </ul>
+
+            <div class="footer-phones">
+              <div>
+                <a href="tel:0800210804" class="footer-tel tnum">0 (800) 210 804</a>
+                <span class="footer-tel-note">(безкоштовно зі стаціонарних та мобільних телефонів по території України)</span>
+              </div>
+              <div>
+                <a href="tel:+380443643526" class="footer-tel tnum">+38 (044) 364 35 26</a>
+                <span class="footer-tel-note">(із-за кордону)</span>
+              </div>
+            </div>
+
+            <div class="footer-direct">
+              <a href="mailto:office@buc.com.ua" class="footer-mail">office@buc.com.ua</a>
+              <a href="https://www.facebook.com/bank.ukrcapital" target="_blank" rel="noopener" class="footer-fb" aria-label="Facebook">
+                <img src="images/facebook.png" alt="facebook" width="20" height="20">
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col footer-col--collapsible">
+          <h3 class="footer-heading" data-footer-acc><span>ПРИВАТНИМ КЛІЄНТАМ</span><span class="footer-acc-chev" aria-hidden="true">›</span></h3>
+          <ul class="footer-list">
+            <li><a href="/uk/rko.html">Платіжні послуги</a></li>
+            <li class="sub-accordion">
+              <button type="button" class="sub-accordion__trigger" aria-expanded="false">
+                <span>Платіжні картки</span>
+                <span class="acc-chev" aria-hidden="true">›</span>
+              </button>
+              <div class="sub-accordion__body">
+                <ul>
+                  <li><a href="/uk/platizhni-kartky/pryvatni-kartky.html">Приватні картки</a></li>
+                  <li><a href="/uk/platizhni-kartky/zarplatni-kartky.html">Зарплатні картки</a></li>
+                  <li><a href="/uk/platizhni-kartky/kartky-dlia-vkladnykiv.html">Картки для вкладників</a></li>
+                </ul>
+              </div>
+            </li>
+            <li><a href="/uk/mobilnyi-dodatok-capibank.html">Мобільний додаток «CAPIbank»</a></li>
+            <li><a href="/uk/hotivkovyi-kredyt.html">Кредити</a></li>
+            <li><a href="/uk/depozyty.html">Депозити</a></li>
+            <li><a href="/uk/tsinni-papery.html">Операції з цінними паперами</a></li>
+            <li><a href="/uk/orenda-indyvidualnykh-seifiv.html">Оренда індивідуальних сейфів</a></li>
+            <li><a href="/uk/strakhuvannia.html">Страхування</a></li>
+            <li><a href="/uk/applepay.html">ApplePay</a></li>
+            <li><a href="/uk/google-pay.html">Google Pay</a></li>
+            <li><a href="/uk/garmin-pay.html">Garmin Pay</a></li>
+            <li><a href="/uk/swatchpay.html">SwatchPay</a></li>
+            <li><a href="/uk/dokumenty.html">Документи (публічні пропозиції, тарифи, тощо)</a></li>
+            <li><a href="/uk/znaisvoipravakredyty.html">#ЗнайСвоїПрава_Кредити</a></li>
+            <li><a href="/uk/znaisvoipravakredyty-2.html">#ЗнайСвоїПрава_Страхування</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--collapsible">
+          <h3 class="footer-heading" data-footer-acc><span>БІЗНЕС КЛІЄНТАМ</span><span class="footer-acc-chev" aria-hidden="true">›</span></h3>
+          <ul class="footer-list">
+            <li><a href="/uk/zovnishnoekonomichna-diialnist.html">Зовнішньоекономічна діяльність</a></li>
+            <li><a href="/uk/rozrakhunkovo-kasove-obsluhovuvannia.html">Розрахунково-касове обслуговування</a></li>
+            <li><a href="/uk/deposite.html">Депозити</a></li>
+            <li><a href="/uk/kredyty.html">Кредити</a></li>
+            <li><a href="/uk/zarplatnyi-proekt.html">Зарплатний проект</a></li>
+            <li><a href="/uk/bankivski-harantii.html">Банківські гарантії</a></li>
+            <li><a href="/uk/tsinni-papery.html">Цінні папери</a></li>
+            <li><a href="/uk/systema-kliyent-bank.html">Система "КЛІЄНТ-БАНК"</a></li>
+            <li><a href="/uk/inkasatsiia.html">Інкасація</a></li>
+            <li><a href="/uk/dokumenty-2.html">Документи (публічна пропозиція(оферта), тарифи, тощо)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--collapsible">
+          <h3 class="footer-heading" data-footer-acc><span>ПРО БАНК</span><span class="footer-acc-chev" aria-hidden="true">›</span></h3>
+          <ul class="footer-list">
+            <li><a href="/uk/zvernennia-hromadian.html">ЗВЕРНЕННЯ ГРОМАДЯН</a></li>
+            <li><a href="/uk/kontakty.html">РЕГІОНАЛЬНА МЕРЕЖА</a></li>
+            <li><a href="/uk/novyny.html">НОВИНИ</a></li>
+            <li><a href="/uk/stante-partnerom-banku.html">СТАНЬТЕ ПАРТНЕРОМ БАНКУ</a></li>
+            <li><a href="/uk/vakansiyi.html">ВАКАНСІЇ</a></li>
+            <li><a href="/uk/istoriia-uspikhu.html" class="is-current" aria-current="page">ІСТОРІЯ БАНКУ</a></li>
+            <li><a href="/uk/vidkrytyi-bankinh.html">ВІДКРИТИЙ БАНКІНГ</a></li>
+            <li><a href="/uk/informatsiya-dlya-aktsioneriv-ta-steykkholderiv.html">ІНФОРМАЦІЯ ДЛЯ АКЦІОНЕРІВ ТА СТЕЙКХОЛДЕРІВ</a></li>
+            <li><a href="/uk/finzvit.html">ФІНАНСОВА ЗВІТНІСТЬ</a></li>
+            <li><a href="/uk/bankivska-hrupa.html">БАНКІВСЬКА ГРУПА</a></li>
+            <li><a href="/uk/finansovyy-monitorynh.html">ФІНАНСОВИЙ МОНІТОРИНГ</a></li>
+            <li><a href="/uk/komplayens-kontrol.html">КОМПЛАЄНС КОНТРОЛЬ</a></li>
+            <li><a href="/uk/poviazani-osoby.html">ПОВ'ЯЗАНІ ОСОБИ</a></li>
+            <li><a href="/uk/fhvfo.html">ФОНД ГАРАНТУВАННЯ ВКЛАДІВ ФІЗИЧНИХ ОСІБ</a></li>
+            <li><a href="/uk/akredytovani-partnery.html">АКРЕДИТОВАНІ ПАРТНЕРИ</a></li>
+            <li class="sub-accordion">
+              <button type="button" class="sub-accordion__trigger" aria-expanded="false">
+                <span>ІНФОРМАЦІЙНА БЕЗПЕКА</span>
+                <span class="acc-chev" aria-hidden="true">›</span>
+              </button>
+              <div class="sub-accordion__body">
+                <ul>
+                  <li><a href="/uk/informatsiyna-bezpeka/normatyvni-dokumenty.html">НОРМАТИВНІ ДОКУМЕНТИ</a></li>
+                  <li><a href="/uk/informatsiyna-bezpeka/zakhyst-personalnykh-danykh.html">ЗАХИСТ ПЕРСОНАЛЬНИХ ДАНИХ</a></li>
+                </ul>
+              </div>
+            </li>
+            <li><a href="/uk/prodazh-zastavnoho-maina.html">ПРОДАЖ ЗАСТАВНОГО МАЙНА</a></li>
+            <li><a href="/uk/stalyy-rozvytok.html">СТАЛИЙ РОЗВИТОК</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 АТ "БАНК "УКРАЇНСЬКИЙ КАПІТАЛ". Усі права захищені. Банківська ліцензія, якою є запис у Державному реєстрі банків про право юридичної особи на здійснення банківської діяльності№ 26 від 25.12.1992 р., реєстраційний номер у Державному реєстрі банків № 138</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       КЛІЄНТСЬКИЙ DRAWER: MY CAPIBRO / ПОШУК / #login-form-123 / ТЕМА / МЕНЮ
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="client-drawer" id="client-drawer" aria-label="Пошук, вхід у кабінет та навігація" aria-hidden="true">
+    <div class="client-drawer__head">
+      <div class="drawer-brand">
+        <span class="capi-monogram-badge capi-monogram-badge--sm">
+          <img src="images/logo_capi_2.png" alt="CAPIbank" width="16" height="18">
+        </span>
+        <div>
+          <strong>CAPIbank</strong>
+          <span>Клієнтський доступ</span>
+        </div>
+      </div>
+      <button type="button" class="drawer-close-btn" id="drawer-close" aria-label="Закрити панель">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="client-drawer__body">
+      <!-- Мобільний перемикач режимів меню (відображається виключно на мобільних екранах) -->
+      <div class="drawer-mobile-tabs" role="tablist" aria-label="Режим мобільної панелі">
+        <button type="button" class="drawer-tab is-active" role="tab" aria-selected="true" data-drawer-tab="nav">Розділи меню</button>
+        <button type="button" class="drawer-tab" role="tab" aria-selected="false" data-drawer-tab="auth">Вхід у кабінет</button>
+      </div>
+
+      <!-- Синхронізований перемикач теми в Drawer (на мобільних перенесений у нижній сервісний блок) -->
+      <div class="drawer-theme-row" data-drawer-pane="desktop-only">
+        <span class="field-label field-label--inline">Тема платформи</span>
+        <div class="theme-switcher theme-switcher--full" role="group" aria-label="Перемикач теми у боковій панелі">
+          <button type="button" class="theme-opt" data-theme-set="light" aria-pressed="false">Світла</button>
+          <button type="button" class="theme-opt is-active" data-theme-set="dark" aria-pressed="true">Темна</button>
+        </div>
+      </div>
+
+      <!-- Пошук (form.mod-finder) -->
+      <form class="capi-search-form mod-finder" data-drawer-pane="nav" action="/uk/component/finder/search.html?Itemid=101" method="get" role="search" autocomplete="off">
+        <label for="mod-finder-searchword-canvas" class="field-label search-label-text">ПОШУК ПО СТОРІНЦІ ТА САЙТУ</label>
+        <div class="search-wrap">
+          <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" name="q" id="mod-finder-searchword-canvas" class="capi-input capi-input--search" placeholder="Пошук по розділах...">
+          <button type="button" class="search-clear" id="search-clear" aria-label="Очистити пошук" hidden>×</button>
+        </div>
+        <input type="hidden" name="Itemid" value="101">
+        <ul class="search-suggestions" id="search-suggestions" role="listbox" hidden></ul>
+      </form>
+
+      <!-- Форма входу (#login-form-123) -->
+      <section class="login-module" data-drawer-pane="auth" aria-labelledby="login-module-title">
+        <h3 id="login-module-title">Вхід у кабінет</h3>
+        <form id="login-form-123" class="login-form" action="/uk/istoriia-uspikhu.html" method="post" novalidate>
+          <div class="form-field">
+            <label for="modlgn-username-123" class="field-label">Логін</label>
+            <input id="modlgn-username-123" type="text" name="username" class="capi-input" required autocomplete="username" placeholder="Введіть логін">
+          </div>
+
+          <div class="form-field">
+            <label for="modlgn-passwd-123" class="field-label">Пароль</label>
+            <div class="pw-wrap">
+              <input id="modlgn-passwd-123" type="password" name="password" class="capi-input capi-input--pw" required autocomplete="current-password" placeholder="Введіть пароль">
+              <button type="button" class="pw-toggle" id="password-toggle" aria-label="Показати пароль" aria-pressed="false">
+                <svg class="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="capi-checkbox" for="form-login-input-remember-123">
+            <input type="checkbox" name="remember" value="yes" id="form-login-input-remember-123">
+            <span>Запам'ятати мене</span>
+          </label>
+
+          <div class="login-actions">
+            <button type="submit" name="Submit" id="btn-login-submit" class="btn-capi-cta">Увійти</button>
+            <button type="button" class="btn-capi-passkey" id="btn-passkey-login" data-webauthn-form="login-form-123">
+              <svg aria-hidden="true" id="Passkey" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="10.5" cy="6" r="4.5"/><path d="M22.5,10.5a3.5,3.5,0,1,0-5,3.15V19L19,20.5,21.5,18,20,16.5,21.5,15l-1.24-1.24A3.5,3.5,0,0,0,22.5,10.5Zm-3.5,0a1,1,0,1,1,1-1A1,1,0,0,1,19,10.5Z"/><path d="M14.44,12.52A6,6,0,0,0,12,12H9a6,6,0,0,0-6,6v2H16V14.49A5.16,5.16,0,0,1,14.44,12.52Z"/></svg>
+              <span>Sign in with a passkey</span>
+            </button>
+          </div>
+
+          <div class="login-feedback" id="login-feedback" role="status" aria-live="polite" hidden></div>
+
+          <div class="login-recovery">
+            <a href="/uk/component/users/reset.html?Itemid=101">Забули свій пароль?</a>
+            <a href="/uk/component/users/remind.html?Itemid=101">Забули свій логін?</a>
+          </div>
+        </form>
+      </section>
+
+      <!-- Мобільна навігація розділами -->
+      <nav class="drawer-nav" data-drawer-pane="nav" aria-label="Мобільна навігація">
+        <div class="drawer-group sub-accordion">
+          <button type="button" class="sub-accordion__trigger drawer-group__title" aria-expanded="false">
+            <span>ПРИВАТНИМ КЛІЄНТАМ</span>
+            <span class="acc-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="sub-accordion__body">
+            <ul>
+              <li><a href="/uk/rko.html">Платіжні послуги</a></li>
+              <li class="sub-accordion">
+                <button type="button" class="sub-accordion__trigger" aria-expanded="false">
+                  <span>Платіжні картки</span>
+                  <span class="acc-chev" aria-hidden="true">›</span>
+                </button>
+                <div class="sub-accordion__body">
+                  <ul>
+                    <li><a href="/uk/platizhni-kartky/pryvatni-kartky.html">Приватні картки</a></li>
+                    <li><a href="/uk/platizhni-kartky/zarplatni-kartky.html">Зарплатні картки</a></li>
+                    <li><a href="/uk/platizhni-kartky/kartky-dlia-vkladnykiv.html">Картки для вкладників</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="/uk/mobilnyi-dodatok-capibank.html">Мобільний додаток «CAPIbank»</a></li>
+              <li><a href="/uk/hotivkovyi-kredyt.html">Кредити</a></li>
+              <li><a href="/uk/depozyty.html">Депозити</a></li>
+              <li><a href="/uk/dokumenty.html">Документи (публічні пропозиції, тарифи, тощо)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="drawer-group sub-accordion">
+          <button type="button" class="sub-accordion__trigger drawer-group__title" aria-expanded="false">
+            <span>БІЗНЕС КЛІЄНТАМ</span>
+            <span class="acc-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="sub-accordion__body">
+            <ul>
+              <li><a href="/uk/zovnishnoekonomichna-diialnist.html">Зовнішньоекономічна діяльність</a></li>
+              <li><a href="/uk/rozrakhunkovo-kasove-obsluhovuvannia.html">Розрахунково-касове обслуговування</a></li>
+              <li><a href="/uk/deposite.html">Депозити</a></li>
+              <li><a href="/uk/kredyty.html">Кредити</a></li>
+              <li><a href="/uk/systema-kliyent-bank.html">Система "КЛІЄНТ-БАНК"</a></li>
+              <li><a href="/uk/dokumenty-2.html">Документи (публічна пропозиція(оферта), тарифи, тощо)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="/uk/about.html" class="drawer-direct-link">
+          <span>ФІНАНСОВИМ УСТАНОВАМ</span>
+          <span class="acc-chev" aria-hidden="true">›</span>
+        </a>
+
+        <div class="drawer-group sub-accordion" id="drawer-about-group">
+          <button type="button" class="sub-accordion__trigger drawer-group__title" aria-expanded="true">
+            <span>ПРО БАНК</span>
+            <span class="acc-chev" aria-hidden="true">›</span>
+          </button>
+          <div class="sub-accordion__body">
+            <ul>
+              <li><a href="/uk/zvernennia-hromadian.html">ЗВЕРНЕННЯ ГРОМАДЯН</a></li>
+              <li><a href="/uk/kontakty.html">РЕГІОНАЛЬНА МЕРЕЖА</a></li>
+              <li><a href="/uk/istoriia-uspikhu.html" class="is-current" aria-current="page">ІСТОРІЯ БАНКУ</a></li>
+              <li><a href="/uk/finzvit.html">ФІНАНСОВА ЗВІТНІСТЬ</a></li>
+              <li class="sub-accordion">
+                <button type="button" class="sub-accordion__trigger" aria-expanded="false">
+                  <span>ІНФОРМАЦІЙНА БЕЗПЕКА</span>
+                  <span class="acc-chev" aria-hidden="true">›</span>
+                </button>
+                <div class="sub-accordion__body">
+                  <ul>
+                    <li><a href="/uk/informatsiyna-bezpeka/normatyvni-dokumenty.html">НОРМАТИВНІ ДОКУМЕНТИ</a></li>
+                    <li><a href="/uk/informatsiyna-bezpeka/zakhyst-personalnykh-danykh.html">ЗАХИСТ ПЕРСОНАЛЬНИХ ДАНИХ</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="/uk/stalyy-rozvytok.html">СТАЛИЙ РОЗВИТОК</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Швидкий доступ до всіх 6 каналів платформи -->
+      <div class="drawer-eco-section" data-drawer-pane="nav">
+        <div class="drawer-sec-caption">КАНАЛИ ПЛАТФОРМИ</div>
+        <div class="drawer-eco-links" aria-label="Канали платформи CAPIbank">
+          <a href="/uk/mega/capi-bank.html" target="_blank" rel="noopener noreferrer">CAPIBank</a>
+          <a href="https://cb.buc.com.ua:7002/ifobsBuc" target="_blank" rel="noopener noreferrer">КЛІЄНТ-БАНК</a>
+          <a href="/uk/kontakty.html" target="_blank" rel="noopener noreferrer">ВІДДІЛЕННЯ</a>
+          <a href="https://t.me/UkrCapitalBankbot" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://m.me/bank.ukrcapital" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.youtube.com/@CapiBank" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+
+      <!-- Компактний мобільний блок контактів, службових розділів та теми -->
+      <div class="drawer-mobile-footer" data-drawer-pane="nav">
+        <div class="drawer-mobile-theme">
+          <span>Тема інтерфейсу</span>
+          <div class="theme-switcher" role="group" aria-label="Перемикач теми у мобільному меню">
+            <button type="button" class="theme-opt" data-theme-set="light" aria-pressed="false">Світла</button>
+            <button type="button" class="theme-opt is-active" data-theme-set="dark" aria-pressed="true">Темна</button>
+          </div>
+        </div>
+        <div class="drawer-mobile-contacts tnum">
+          <a href="tel:0800210804">0 (800) 210 804</a>
+          <a href="tel:+380443643526">+38 (044) 364 35 26</a>
+          <a href="mailto:office@buc.com.ua">office@buc.com.ua</a>
+        </div>
+        <div class="drawer-mobile-service">
+          <a href="/uk/zvernennia-hromadian.html">Звернення громадян</a>
+          <a href="/uk/fhvfo.html">ФГВФО</a>
+          <a href="/uk/komplayens-kontrol.html">Комплаєнс</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       ПЛАВАЮЧИЙ НИЖНІЙ HISTORY SMART DOCK (Еволюція нижнього доку CAPIbank)
+       ====================================================================== -->
+  <nav class="smart-dock" id="smart-dock" aria-label="Швидка навігація по сторінці" hidden>
+    <div class="smart-dock__links">
+      <a href="#sec-overview" class="dock-link is-active" data-dock="sec-overview">Огляд</a>
+      <a href="#sec-timeline" class="dock-link" data-dock="sec-timeline">Хроніка</a>
+      <a href="#sec-license" class="dock-link" data-dock="sec-license">Ліцензія</a>
+      <a href="#sec-members" class="dock-link" data-dock="sec-members">Членство</a>
+      <a href="#sec-payments" class="dock-link" data-dock="sec-payments">Платежі</a>
+    </div>
+    <button type="button" class="dock-top-btn" id="scroll-top-btn" aria-label="Повернутися вгору">
+      <svg class="dock-ring" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="dock-ring__bg" cx="18" cy="18" r="15"/>
+        <circle class="dock-ring__fill" id="scroll-ring-fill" cx="18" cy="18" r="15"/>
+      </svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+  </nav>
+
+  <!-- Модальне вікно для переходів на інші сторінки (підтримка Темної та Світлої тем) -->
+  <div class="version-modal-backdrop" id="page-version-modal" role="dialog" aria-modal="true" aria-labelledby="version-modal-title" hidden>
+    <div class="version-modal" role="document">
+      <div class="version-modal__head">
+        <span class="version-modal__eyebrow">
+          <span class="version-modal__dot" aria-hidden="true"></span>
+          <span>CAPIbank · Демо-перегляд</span>
+        </span>
+        <button type="button" class="version-modal__close" id="version-modal-close" aria-label="Закрити вікно">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="version-modal__body">
+        <div class="version-modal__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="6" width="28" height="28" rx="9" fill="url(#capi-frost-grad)"/>
+            <rect x="12" y="12" width="16" height="16" rx="5" fill="url(#capi-glass-layer)"/>
+            <path d="M20 15V21M20 25H20.02" stroke="#061125" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="version-modal__title" id="version-modal-title">Може бути реалізовано в інших версіях</h3>
+        <p class="version-modal__target" id="version-modal-target" hidden></p>
+      </div>
+      <div class="version-modal__foot">
+        <button type="button" class="version-modal__btn" id="version-modal-ok">Зрозуміло</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

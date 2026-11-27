@@ -1,0 +1,3307 @@
+/* ==========================================================================
+   ШАБЛОН 6 — UNIFIED CAPI PLATFORM 2027 (DARK & LIGHT DUAL-THEME SYSTEM)
+   АТ «БАНК «УКРАЇНСЬКИЙ КАПІТАЛ» — Офіційна сторінка «ІСТОРІЯ БАНКУ»
+   Єдина візуальна система з мобільним додатком CAPIbank + вищий рівень 2027
+   ========================================================================== */
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #061125;
+  --bg-atmosphere: radial-gradient(ellipse 80% 55% at 72% 0%, rgba(160, 194, 219, 0.1), transparent 60%);
+  --bg-surface-1: #111B30;
+  --bg-surface-2: #1B253B;
+  --bg-surface-hover: #23304C;
+  --bg-glass: rgba(20, 29, 48, 0.8);
+  --bg-footer: #081224;
+  --bg-input: #0D172B;
+  --bg-pill: rgba(255, 255, 255, 0.06);
+
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-highlight: rgba(181, 228, 65, 0.45);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 18px 44px rgba(2, 6, 18, 0.36);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #A6B4C8;
+  --text-muted: #708099;
+
+  --accent-lime: #B5E441;
+  --accent-lime-hover: #C5EE5B;
+  --accent-lime-border: rgba(181, 228, 65, 0.55);
+  --accent-on-lime: #061125;
+  --accent-text: #B5E441;
+  --accent-text-hover: #CCF26C;
+  --accent-soft: rgba(181, 228, 65, 0.12);
+  --accent-capy: #FE9E53;
+
+  --logo-pod-bg: rgba(248, 250, 252, 0.94);
+  --logo-pod-border: rgba(255, 255, 255, 0.2);
+
+  --font-display: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --container-max: 1260px;
+  --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F2F5F9;
+  --bg-atmosphere: radial-gradient(ellipse 80% 55% at 75% 0%, rgba(160, 194, 219, 0.24), transparent 62%);
+  --bg-surface-1: #FFFFFF;
+  --bg-surface-2: #EAF0F6;
+  --bg-surface-hover: #DFE8F2;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-footer: #0A1529;
+  --bg-input: #F2F5F9;
+  --bg-pill: rgba(6, 17, 37, 0.05);
+
+  --border-subtle: rgba(6, 17, 37, 0.085);
+  --border-strong: rgba(6, 17, 37, 0.16);
+  --border-highlight: rgba(59, 105, 6, 0.42);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 12px 32px rgba(6, 17, 37, 0.05);
+
+  --text-primary: #061125;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --accent-lime: #B5E441;
+  --accent-lime-hover: #A6D930;
+  --accent-lime-border: #95C623;
+  --accent-on-lime: #061125;
+  /* Дворівнева калібровка для WCAG 6.6:1 на світлому тлі */
+  --accent-text: #3B6906;
+  --accent-text-hover: #2B4E04;
+  --accent-soft: #EEF6E8;
+  --accent-capy: #D97226;
+
+  --logo-pod-bg: transparent;
+  --logo-pod-border: transparent;
+}
+
+/* Базовий скид */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+/* Строга підтримка атрибута [hidden] для всіх інтерактивних елементів */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image: var(--bg-atmosphere);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+a:hover {
+  color: var(--accent-text-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+}
+
+/* Системні сповіщення (#system-message-container) */
+.system-messages {
+  margin-top: 14px;
+}
+
+.system-messages:empty {
+  margin: 0;
+}
+
+.sys-toast {
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-highlight);
+  border-radius: 16px;
+  padding: 13px 16px;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+.sys-toast__close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   СЦЕНА 1: СЛУЖБОВИЙ МІКРО-РЯДОК ТА ПЛАВАЮЧА КОНСОЛЬ CAPIBANK
+   ========================================================================== */
+.micro-bar {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  padding: 8px 0 4px;
+}
+
+.micro-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.micro-bar__links,
+.micro-bar__contacts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.micro-bar__links a {
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.micro-bar__contacts a {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.micro-bar__links a:hover,
+.micro-bar__contacts a:hover {
+  color: var(--accent-text);
+}
+
+.floating-header {
+  position: sticky;
+  top: 12px;
+  z-index: 420;
+  padding-top: 6px;
+}
+
+.capi-console {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  padding: 8px 12px 8px 14px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow: var(--specular-top), var(--card-shadow);
+  position: relative;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+/* Оптична адаптація прозорого buk_logo.png у темній і світлій темах */
+.brand-pod {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: var(--logo-pod-bg);
+  border: 1px solid var(--logo-pod-border);
+  min-width: 0;
+  flex-shrink: 1;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.brand-pod img {
+  height: 28px;
+  width: auto;
+}
+
+.primary-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.primary-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: static;
+}
+
+.nav-trigger,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-trigger:hover,
+.nav-link:hover,
+.nav-trigger[aria-expanded="true"] {
+  background: var(--bg-pill);
+  color: var(--accent-text);
+}
+
+.nav-chevron {
+  color: var(--text-muted);
+  transition: transform var(--transition);
+}
+
+.nav-trigger[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+  color: var(--accent-text);
+}
+
+/* Мегаменю-панелі (прив'язані до консолі шапки без виходу за межі в'юпорту) */
+.mega-card {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 14px;
+  width: min(650px, calc(100% - 28px));
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--specular-top), 0 28px 60px rgba(2, 6, 18, 0.35);
+  z-index: 460;
+}
+
+.mega-card--compact {
+  width: min(270px, calc(100% - 28px));
+  left: auto;
+  right: 14px;
+  padding: 18px;
+}
+
+.mega-card__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.mega-card__label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+.mega-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.mega-links > li > a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.mega-links > li > a:hover {
+  background: var(--bg-surface-2);
+  color: var(--accent-text);
+}
+
+.mega-card__media {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.mega-card__media img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Акордеони вкладених підменю */
+.sub-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sub-accordion__trigger:hover {
+  background: var(--bg-surface-2);
+  color: var(--accent-text);
+}
+
+.acc-chev {
+  font-size: 1rem;
+  color: var(--accent-text);
+  transition: transform var(--transition);
+}
+
+.sub-accordion__trigger[aria-expanded="true"] .acc-chev {
+  transform: rotate(90deg);
+}
+
+.sub-accordion__body {
+  display: none;
+  padding-left: 12px;
+  margin: 4px 0 6px;
+  border-left: 2px solid var(--border-highlight);
+}
+
+.sub-accordion__body.is-open {
+  display: block;
+}
+
+.sub-accordion__body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.sub-accordion__body a {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.sub-accordion__body a:hover {
+  background: var(--bg-surface-2);
+  color: var(--accent-text);
+}
+
+.online-group {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.online-group:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.online-group__label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.online-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.online-item:hover {
+  background: var(--bg-surface-2);
+  color: var(--accent-text);
+}
+
+/* Права панель дій у шапці */
+.console-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sq-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.sq-search-btn:hover {
+  border-color: var(--border-highlight);
+  color: var(--text-primary);
+}
+
+.kbd-slash {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.eco-hub {
+  position: relative;
+}
+
+.btn-eco-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.btn-eco-hub:hover,
+.btn-eco-hub[aria-expanded="true"] {
+  border-color: var(--border-highlight);
+  background: var(--bg-surface-hover);
+}
+
+.eco-logo-mini {
+  background: #061125;
+  padding: 2px;
+  border-radius: 5px;
+}
+
+.eco-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.eco-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 262px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: var(--specular-top), 0 24px 52px rgba(2, 6, 18, 0.32);
+  z-index: 470;
+}
+
+.eco-dropdown__title {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+  padding: 4px 10px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 6px;
+}
+
+.eco-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.eco-link:hover {
+  background: var(--bg-surface-2);
+  color: var(--accent-text);
+}
+
+.eco-chev {
+  margin-left: auto;
+  color: var(--accent-text);
+}
+
+/* Тактильний перемикач теми (Світла / Темна) */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+
+.theme-switcher--full {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.theme-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.theme-opt:hover {
+  color: var(--text-primary);
+}
+
+.theme-opt.is-active {
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Фірмова лаймова кнопка без розмитого неону */
+.btn-capi-lime {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 13px;
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+  border: 1px solid var(--accent-lime-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-capi-lime:hover {
+  background: var(--accent-lime-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   СЦЕНА 2: HERO BENTO GRID (4 МОДУЛІ)
+   ========================================================================== */
+.hero-section {
+  padding: 24px 0 36px;
+}
+
+.hero-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.capi-card {
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  box-shadow: var(--specular-top), var(--card-shadow);
+  transition: background-color 0.22s ease, border-color var(--transition), transform var(--transition);
+}
+
+/* Модуль 1 (7/12) */
+.hero-card--main {
+  grid-column: span 7;
+  padding: 34px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+
+.breadcrumbs a {
+  color: var(--text-muted);
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  flex-shrink: 0;
+}
+
+.hero-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.5vw, 3.65rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+/* Пластика балансів із додатку для дат та номерів */
+.balance-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.b-metric {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.b-metric__val {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.b-metric__val small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.b-metric__label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Модуль 2 (5/12): Медіа */
+.hero-card--media {
+  grid-column: span 5;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+.hero-card--media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-card--media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(6, 17, 37, 0.84) 100%);
+  pointer-events: none;
+}
+
+.media-glass-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 999px;
+  background: rgba(17, 27, 48, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.media-glass-bar a {
+  flex: 1;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+
+.media-glass-bar a:hover {
+  background: #B5E441;
+  color: #061125;
+}
+
+/* Модуль 3 (6/12): Політика консерватизму */
+.hero-card--principle {
+  grid-column: span 6;
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card-icon-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.frost-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.frost-icon-box--lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+}
+
+.capi-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--accent-text);
+}
+
+.principle-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 500;
+  line-height: 1.58;
+  color: var(--text-primary);
+}
+
+/* Модуль 4 (6/12): Фірмова темна картка екосистеми CAPIbank в обох темах */
+.hero-card--ecosystem {
+  grid-column: span 6;
+  padding: 30px 32px;
+  background: linear-gradient(145deg, #0D192E 0%, #061125 100%);
+  border-color: rgba(181, 228, 65, 0.24);
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eco-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eco-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.capi-monogram-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #1B253B;
+  border: 1px solid rgba(181, 228, 65, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.capi-monogram-badge--sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.eco-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #B5E441;
+}
+
+.eco-subline {
+  font-size: 0.82rem;
+  color: #A6B4C8;
+}
+
+.capibro-emblem {
+  flex-shrink: 0;
+}
+
+.eco-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.eco-pill {
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.eco-pill:hover {
+  border-color: #B5E441;
+  color: #B5E441;
+}
+
+.eco-pill--lime {
+  background: #B5E441;
+  border-color: #B5E441;
+  color: #061125;
+}
+
+.eco-pill--lime:hover {
+  background: #C5EE5B;
+  color: #061125;
+}
+
+.eco-mission-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #CBD5E1;
+}
+
+.eco-welcome-line {
+  margin: auto 0 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #B5E441;
+}
+
+/* ==========================================================================
+   СЦЕНА 3: СТРІЧКА ТРАНСФОРМАЦІЇ 1994—2020 (CAPI MILESTONE FEED)
+   ========================================================================== */
+.page-section {
+  padding: 40px 0;
+}
+
+.page-section--last {
+  padding-bottom: 56px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.section-header--simple {
+  margin-bottom: 22px;
+}
+
+.section-h2 {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  max-width: 820px;
+}
+
+.pill-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.pill-filter__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.pill-filter__btn:hover {
+  color: var(--text-primary);
+}
+
+.pill-filter__btn.is-active {
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+}
+
+.pill-filter__btn span {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.feed-item {
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feed-item:hover {
+  border-color: var(--border-highlight);
+}
+
+.feed-item.is-dimmed {
+  opacity: 0.34;
+  transform: scale(0.985);
+}
+
+.feed-item.is-matched {
+  border-color: var(--border-highlight);
+}
+
+.feed-item__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feed-date {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.feed-date small {
+  font-size: 0.84rem;
+  color: var(--accent-text);
+}
+
+.feed-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+}
+
+.feed-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+.feed-item--panoramic {
+  grid-column: span 3;
+  padding: 28px 32px;
+  gap: 20px;
+}
+
+.panoramic-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.p-step {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.p-step__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  margin-bottom: 4px;
+}
+
+.p-step strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.p-step span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.panoramic-prose {
+  max-width: 72ch;
+  font-size: 0.98rem !important;
+  line-height: 1.76 !important;
+  color: var(--text-primary) !important;
+}
+
+.date-mark {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   СЦЕНА 4: ЯДРО ЛІЦЕНЗІЇ № 26 ТА КАПСУЛЬНИЙ БАНЕР РЕПУТАЦІЇ
+   ========================================================================== */
+.license-core {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 36px;
+  padding: 34px 36px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.license-stamp {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.license-big {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.license-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.unlimited-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.license-content h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.license-content p {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  line-height: 1.72;
+}
+
+.license-highlight-bar {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-highlight);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Капсульний банер репутації (Скріншот 3) */
+.reputation-capsule {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 26px;
+  border-radius: 24px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--specular-top), var(--card-shadow);
+}
+
+.reputation-capsule__badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reputation-capsule p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   СЦЕНА 5: МОДУЛЬНА СІТКА ЧЛЕНСТВА 01–06 (ЕКРАН «ІНШЕ» CAPIBANK)
+   ========================================================================== */
+.other-tiles-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.other-tile {
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--specular-top), var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  min-height: 164px;
+  transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
+}
+
+.other-tile:hover {
+  border-color: var(--border-highlight);
+  transform: translateY(-2px);
+}
+
+.other-tile__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tile-index {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.other-tile__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tile-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.tile-name a {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tile-name a:hover {
+  color: var(--accent-text);
+}
+
+.tile-arrow {
+  color: var(--accent-text);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   СЦЕНА 6: ПЛАТІЖНІ СИСТЕМИ ТА ВІДКРИТИЙ РЕГЛАМЕНТ ЗУ № 1591-IX
+   ========================================================================== */
+.payments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ps-card {
+  border-radius: 22px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ps-card:hover {
+  border-color: var(--border-highlight);
+}
+
+.ps-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ps-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.ps-date {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ps-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ps-operator {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.ps-card__foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 10px;
+}
+
+.ps-reg,
+.ps-sep-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.ps-reg a,
+.ps-sep-note a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ps-btn:hover {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime-border);
+  color: var(--accent-on-lime);
+}
+
+/* Ярус Б: Регламент ЗУ № 1591-IX */
+.reglament-panel {
+  padding: 30px;
+}
+
+.reglament-panel__head {
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.reglament-panel__head h3 {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.reglament-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.reg-block {
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reg-block h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.reg-block p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* 3 squircle-плитки інструментів у стилі швидких дій CAPIbank */
+.squircle-instruments {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.squircle-instruments li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sq-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rko-cards {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rko-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.rko-card:hover {
+  border-color: var(--border-highlight);
+}
+
+.rko-card span {
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.rko-card small {
+  font-size: 0.75rem;
+  color: var(--accent-text);
+  word-break: break-all;
+}
+
+.nbu-capsule {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-highlight);
+}
+
+.nbu-capsule__dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.nbu-capsule__tag {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.nbu-capsule p {
+  font-size: 0.81rem;
+  margin-bottom: 6px;
+}
+
+.nbu-capsule__link {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  word-break: break-all;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   ЄДИНИЙ ПЛАТФОРМНИЙ ФУТЕР
+   ========================================================================== */
+.site-footer {
+  background: var(--bg-footer);
+  color: #CBD5E1;
+  padding: 56px 0 96px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+}
+
+.footer-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 34px;
+  margin-bottom: 38px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-ch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #F8FAFC;
+}
+
+.footer-ch:hover {
+  background: #B5E441;
+  border-color: #B5E441;
+  color: #061125;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 0.95fr 1.15fr;
+  gap: 36px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-heading {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #B5E441;
+}
+
+.req-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.req-box__bank {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.req-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.req-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.req-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.req-info span {
+  font-size: 0.72rem;
+  color: #94A3B8;
+}
+
+.req-info strong {
+  font-size: 0.86rem;
+  color: #FFFFFF;
+}
+
+.copy-sq {
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E2E8F0;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.copy-sq:hover,
+.copy-sq.is-copied {
+  background: #B5E441;
+  border-color: #B5E441;
+  color: #061125;
+}
+
+.footer-phones {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-phones > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-tel {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.footer-tel:hover {
+  color: #B5E441;
+}
+
+.footer-tel-note {
+  font-size: 0.74rem;
+  color: #94A3B8;
+}
+
+.footer-direct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-mail {
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.footer-mail:hover {
+  color: #B5E441;
+}
+
+.footer-fb {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.footer-list > li > a {
+  color: #CBD5E1;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  display: inline-block;
+}
+
+.footer-list > li > a:hover {
+  color: #FFFFFF;
+}
+
+.footer-list > li > a.is-current {
+  color: #B5E441;
+  font-weight: 600;
+}
+
+.site-footer .sub-accordion__trigger {
+  color: #CBD5E1;
+  padding: 3px 0;
+  font-size: 0.84rem;
+}
+
+.site-footer .sub-accordion__trigger:hover {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.site-footer .acc-chev {
+  color: #B5E441;
+}
+
+.site-footer .sub-accordion__body {
+  border-left-color: rgba(181, 228, 65, 0.45);
+}
+
+.site-footer .sub-accordion__body a {
+  color: #94A3B8;
+}
+
+.site-footer .sub-accordion__body a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #B5E441;
+}
+
+.footer-legal {
+  padding-top: 24px;
+}
+
+.footer-legal p {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.62;
+  color: #94A3B8;
+}
+
+/* ==========================================================================
+   КЛІЄНТСЬКИЙ DRAWER: ПОШУК, #login-form-123, ТЕМА ТА МЕНЮ
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 17, 37, 0.62);
+  backdrop-filter: blur(5px);
+  z-index: 600;
+}
+
+.client-drawer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(440px, calc(100vw - 24px));
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  z-index: 650;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(calc(100% + 28px));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 28px 64px rgba(2, 6, 18, 0.45);
+}
+
+.client-drawer.is-open {
+  transform: translateX(0);
+}
+
+.client-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-brand strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.drawer-brand span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.drawer-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawer-close-btn:hover {
+  border-color: var(--border-highlight);
+}
+
+.client-drawer__body {
+  padding: 20px;
+  overflow-y: auto;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.drawer-theme-row {
+  display: grid;
+  gap: 8px;
+}
+
+.field-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.field-label--inline {
+  margin-bottom: 0;
+}
+
+.search-wrap,
+.pw-wrap {
+  position: relative;
+}
+
+.search-ico {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.capi-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.capi-input:focus {
+  border-color: var(--accent-lime);
+  outline: none;
+}
+
+.capi-input--search {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.capi-input--pw {
+  padding-right: 48px;
+}
+
+.search-clear,
+.pw-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-clear:hover,
+.pw-toggle:hover {
+  background: var(--bg-surface-2);
+  color: var(--accent-text);
+}
+
+.search-suggestions {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  display: grid;
+  gap: 2px;
+}
+
+.search-suggestions button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.search-suggestions button:hover {
+  background: var(--bg-surface-1);
+  color: var(--accent-text);
+}
+
+.search-suggestions small {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+/* Форма входу (#login-form-123) */
+.login-module {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.login-module h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.login-form {
+  display: grid;
+  gap: 14px;
+}
+
+.capi-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.87rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.capi-checkbox input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-input);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.capi-checkbox input::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.14s ease;
+  background: #061125;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.capi-checkbox input:checked {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime-border);
+}
+
+.capi-checkbox input:checked::before {
+  transform: scale(1);
+}
+
+.login-actions {
+  display: grid;
+  gap: 9px;
+}
+
+.btn-capi-cta {
+  height: 48px;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+  border: 1px solid var(--accent-lime-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.btn-capi-cta:hover {
+  background: var(--accent-lime-hover);
+}
+
+.btn-capi-passkey {
+  height: 46px;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--bg-surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.89rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.btn-capi-passkey:hover {
+  border-color: var(--border-highlight);
+}
+
+.login-feedback {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-highlight);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Фірмові підкреслені лінки відновлення (Скріншот 2) */
+.login-recovery {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  font-size: 0.82rem;
+}
+
+.login-recovery a {
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.drawer-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.drawer-group {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 8px 10px;
+}
+
+.drawer-group__title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   ПЛАВАЮЧИЙ НИЖНІЙ HISTORY SMART DOCK (Еволюція доку CAPIbank)
+   ========================================================================== */
+.smart-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 390;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--specular-top), 0 18px 40px rgba(2, 6, 18, 0.34);
+}
+
+.smart-dock[hidden] {
+  display: none;
+}
+
+.smart-dock__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dock-link {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.dock-link:hover {
+  color: var(--text-primary);
+}
+
+.dock-link.is-active {
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+}
+
+.dock-top-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-surface-2);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dock-ring {
+  position: absolute;
+  inset: 1px;
+  transform: rotate(-90deg);
+}
+
+.dock-ring__bg {
+  fill: none;
+  stroke: var(--border-subtle);
+  stroke-width: 2.2;
+}
+
+.dock-ring__fill {
+  fill: none;
+  stroke: var(--accent-lime);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;
+  stroke-dashoffset: 94.25;
+}
+
+/* ==========================================================================
+   АДАПТИВНІСТЬ (МОБІЛЬНА ТА ПЛАНШЕТНА ВЕРСІЯ — ДЕСКТОП БЕЗ ЗМІН)
+   ========================================================================== */
+
+/* Мобільні службові елементи приховані на десктопі (>980px), щоб не зачіпати десктоп */
+.drawer-mobile-tabs,
+.drawer-mobile-footer,
+.drawer-direct-link,
+.drawer-sec-caption,
+.footer-acc-chev {
+  display: none;
+}
+
+.drawer-eco-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.drawer-eco-links a {
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.drawer-eco-links a:hover {
+  border-color: var(--border-highlight);
+  color: var(--accent-text);
+}
+
+@media (max-width: 1240px) {
+  .primary-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .hero-card--main,
+  .hero-card--media,
+  .hero-card--principle,
+  .hero-card--ecosystem {
+    grid-column: span 12;
+  }
+
+  .feed-grid,
+  .other-tiles-grid,
+  .payments-grid,
+  .reglament-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-item--panoramic {
+    grid-column: span 1;
+  }
+
+  .panoramic-steps,
+  .license-core {
+    grid-template-columns: 1fr;
+  }
+
+  /* ---- Реструктуризація розгорнутого бургер-меню на мобільних і планшетах ---- */
+  .drawer-theme-row {
+    display: none;
+  }
+
+  .drawer-mobile-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .drawer-tab {
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+  }
+
+  .drawer-tab.is-active {
+    background: var(--accent-lime);
+    color: var(--accent-on-lime);
+  }
+
+  /* Перемикання вкладок у бургер-меню (Розділи меню vs Вхід у кабінет) */
+  .client-drawer[data-mobile-view="nav"] [data-drawer-pane="auth"] {
+    display: none;
+  }
+
+  .client-drawer[data-mobile-view="auth"] [data-drawer-pane="nav"] {
+    display: none;
+  }
+
+  .search-label-text {
+    display: none;
+  }
+
+  .drawer-direct-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .drawer-group {
+    padding: 4px 6px;
+    border-radius: 14px;
+  }
+
+  .drawer-group__title {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+
+  .drawer-sec-caption {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .drawer-eco-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .drawer-eco-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 38px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    font-size: 0.78rem;
+  }
+
+  .drawer-mobile-footer {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    margin-top: 2px;
+  }
+
+  .drawer-mobile-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .drawer-mobile-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .drawer-mobile-contacts a {
+    color: var(--text-primary);
+  }
+
+  .drawer-mobile-service {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.74rem;
+  }
+
+  .drawer-mobile-service a {
+    color: var(--text-muted);
+  }
+}
+
+@media (max-width: 768px) {
+  /* 1. Упорядкована верхня частина та плаваючий хедер без текстового збою зверху */
+  .micro-bar {
+    display: none;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .floating-header {
+    top: 10px;
+    padding-top: 10px;
+    margin-bottom: 2px;
+  }
+
+  .capi-console {
+    min-height: 56px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 18px;
+    gap: 8px;
+  }
+
+  .brand-pod {
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  .brand-pod img {
+    height: 20px;
+  }
+
+  .eco-hub,
+  .kbd-slash,
+  .theme-opt__text,
+  .btn-capi-lime .btn-label {
+    display: none;
+  }
+
+  .console-actions {
+    gap: 6px;
+  }
+
+  .sq-search-btn,
+  .btn-capi-lime {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 11px;
+    justify-content: center;
+  }
+
+  .theme-switcher {
+    height: 36px;
+    padding: 3px;
+  }
+
+  .theme-opt {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+  }
+
+  .drawer-mobile-theme .theme-opt {
+    width: auto;
+    padding: 0 12px;
+  }
+
+  /* Запобігання примусовому авто-зуму iOS Safari */
+  .capi-input {
+    font-size: 16px;
+    height: 46px;
+  }
+
+  .client-drawer {
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: min(420px, calc(100% - 16px));
+    max-height: calc(100dvh - 16px);
+    border-radius: 20px;
+  }
+
+  .client-drawer__head {
+    padding: 14px 16px;
+  }
+
+  .client-drawer__body {
+    padding: 14px 16px 18px;
+    gap: 12px;
+  }
+
+  /* 2. Упорядковані відступи та прибирання візуального перевантаження у блоках */
+  .hero-section {
+    padding: 12px 0 22px;
+  }
+
+  .hero-bento {
+    gap: 14px;
+  }
+
+  .capi-card {
+    border-radius: 20px;
+  }
+
+  .hero-card--main,
+  .hero-card--principle,
+  .hero-card--ecosystem {
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .hero-h1 {
+    font-size: 2rem;
+  }
+
+  .hero-lead {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  /* Компактні горизонтальні рядки метрик замість 3 високих порожніх коробок */
+  .balance-metrics {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .b-metric {
+    flex-direction: row-reverse;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 13px;
+    gap: 10px;
+  }
+
+  .b-metric__val {
+    font-size: 1.06rem;
+  }
+
+  /* Чистий кадр фото без накладання скляної панелі якорів поверх зображення */
+  .hero-card--media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-card--media::after,
+  .media-glass-bar {
+    display: none;
+  }
+
+  /* Прибираємо дубльовані навігаційні чіпи з картки місії на мобільному екрані */
+  .eco-pills-row {
+    display: none;
+  }
+
+  .principle-text {
+    font-size: 1.02rem;
+    line-height: 1.56;
+  }
+
+  .page-section {
+    padding: 22px 0;
+  }
+
+  .page-section--last {
+    padding-bottom: 32px;
+  }
+
+  .section-header,
+  .section-header--simple {
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+
+  .section-h2 {
+    font-size: 1.38rem;
+    line-height: 1.22;
+  }
+
+  /* Компактний горизонтальний ряд фільтрів замість 3 великих плашок */
+  .pill-filter {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .pill-filter__btn {
+    padding: 6px 11px;
+    font-size: 0.77rem;
+  }
+
+  .feed-grid,
+  .other-tiles-grid,
+  .payments-grid,
+  .reglament-grid {
+    gap: 12px;
+  }
+
+  .feed-item {
+    padding: 18px;
+    gap: 10px;
+    border-radius: 18px;
+  }
+
+  .feed-date {
+    font-size: 1.2rem;
+  }
+
+  .feed-item--panoramic {
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .panoramic-steps {
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+
+  .p-step {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+  }
+
+  .p-step__dot {
+    margin-bottom: 0;
+  }
+
+  .p-step strong {
+    font-size: 0.9rem;
+  }
+
+  .date-mark {
+    padding: 1px 4px;
+  }
+
+  /* Компактне ядро ліцензії та капсула репутації */
+  .license-core {
+    padding: 20px 18px;
+    gap: 18px;
+  }
+
+  .license-stamp {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .frost-icon-box--lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .license-big {
+    font-size: 1.45rem;
+  }
+
+  .license-content h2 {
+    font-size: 1.22rem;
+    margin-bottom: 10px;
+  }
+
+  .reputation-capsule {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-radius: 18px;
+    gap: 12px;
+  }
+
+  .reputation-capsule__badge {
+    width: 38px;
+    height: 38px;
+    margin-top: 2px;
+  }
+
+  .reputation-capsule p {
+    font-size: 0.92rem;
+  }
+
+  /* 6 карток членства: охайні горизонтальні рядки замість високих напівпорожніх коробок */
+  .other-tile {
+    min-height: 0;
+    padding: 14px 16px;
+    border-radius: 18px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .other-tile__top {
+    flex-shrink: 0;
+  }
+
+  .other-tile .frost-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .tile-index {
+    display: none;
+  }
+
+  .other-tile__bottom {
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  .tile-name {
+    font-size: 0.92rem;
+  }
+
+  /* Платіжні системи та регламент */
+  .ps-card {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+
+  .ps-card h3 {
+    font-size: 1.12rem;
+  }
+
+  .reglament-panel {
+    padding: 20px 16px;
+  }
+
+  .reglament-panel__head {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .reglament-panel__head h3 {
+    font-size: 1.18rem;
+  }
+
+  .reg-block {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  /* 3. Мобільний футер зі згорнутими колонками-акордеонами та сіткою 2×3 каналів */
+  .site-footer {
+    padding: 34px 0 72px;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+  }
+
+  .footer-channels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+  }
+
+  .footer-ch {
+    justify-content: center;
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-bottom: 24px;
+  }
+
+  .footer-col:first-child {
+    margin-bottom: 8px;
+  }
+
+  .footer-col--collapsible {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 0 14px;
+  }
+
+  .footer-col--collapsible .footer-heading {
+    margin: 0;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    color: #F8FAFC;
+    font-size: 0.78rem;
+  }
+
+  .footer-acc-chev {
+    display: inline-block;
+    font-size: 1.05rem;
+    color: #B5E441;
+    transition: transform var(--transition);
+  }
+
+  .footer-col--collapsible.is-open .footer-acc-chev {
+    transform: rotate(90deg);
+  }
+
+  .footer-col--collapsible .footer-list {
+    display: none;
+    padding: 2px 0 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-col--collapsible.is-open .footer-list {
+    display: grid;
+  }
+
+  /* Ненав'язлива компактна плаваюча кнопка повернення вгору */
+  .smart-dock {
+    left: auto;
+    right: 12px;
+    bottom: 12px;
+    transform: none;
+    padding: 3px;
+    opacity: 0.92;
+  }
+
+  .smart-dock__links {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-pod img {
+    height: 17px;
+  }
+
+  .console-actions {
+    gap: 4px;
+  }
+
+  .req-list li {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .micro-bar {
+    display: none;
+  }
+
+  .floating-header {
+    top: 6px;
+    padding-top: 4px;
+  }
+
+  .capi-console {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   МОДАЛЬНЕ ВІКНО ПЕРЕХОДІВ НА ІНШІ СТОРІНКИ (DARK & LIGHT + МОБІЛЬНИЙ АДАПТИВ)
+   ========================================================================== */
+body.modal-open {
+  overflow: hidden;
+}
+
+.version-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(6, 17, 37, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.version-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.version-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  box-shadow: var(--specular-top), 0 30px 68px rgba(2, 6, 18, 0.45);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.version-modal-backdrop.is-open .version-modal {
+  transform: translateY(0) scale(1);
+}
+
+.version-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 14px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.version-modal__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.version-modal__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+}
+
+.version-modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.version-modal__close:hover {
+  border-color: var(--border-highlight);
+  background: var(--bg-surface-hover);
+}
+
+.version-modal__body {
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.version-modal__icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.version-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.version-modal__target {
+  margin: 0;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.version-modal__foot {
+  padding: 0 22px 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.version-modal__btn {
+  height: 46px;
+  min-width: 156px;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: var(--accent-lime);
+  color: var(--accent-on-lime);
+  border: 1px solid var(--accent-lime-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.version-modal__btn:hover {
+  background: var(--accent-lime-hover);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .version-modal-backdrop {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .version-modal {
+    max-width: 100%;
+    border-radius: 22px;
+  }
+
+  .version-modal__head {
+    padding: 16px 16px 12px 18px;
+  }
+
+  .version-modal__body {
+    padding: 20px 18px 18px;
+  }
+
+  .version-modal__title {
+    font-size: 1.15rem;
+  }
+
+  .version-modal__foot {
+    padding: 0 18px 18px;
+  }
+
+  .version-modal__btn {
+    width: 100%;
+    height: 48px;
+  }
+}
