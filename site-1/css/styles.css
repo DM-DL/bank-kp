@@ -43,6 +43,11 @@ html {
   scroll-padding-top: 128px;
 }
 
+/* Гарантована робота атрибута [hidden] для всіх прихованих елементів */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   background-color: var(--ucb-bg-page);
@@ -204,6 +209,7 @@ input:focus-visible {
 
 /* Головна навігаційна консоль */
 .main-nav-bar__inner {
+  position: relative;
   height: 74px;
   display: flex;
   align-items: center;
@@ -211,9 +217,18 @@ input:focus-visible {
   gap: 20px;
 }
 
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
 .brand-logo img {
   height: 38px;
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .primary-nav {
@@ -230,7 +245,7 @@ input:focus-visible {
 }
 
 .nav-item {
-  position: relative;
+  position: static;
 }
 
 .nav-trigger,
@@ -285,10 +300,9 @@ input:focus-visible {
 /* Мега-панелі */
 .mega-panel {
   position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-  width: 760px;
-  max-width: calc(100vw - 32px);
+  top: calc(100% + 8px);
+  right: 24px;
+  width: min(760px, calc(100vw - 32px));
   background: #FFFFFF;
   border: 1px solid var(--ucb-border);
   border-radius: var(--ucb-radius-md);
@@ -298,7 +312,7 @@ input:focus-visible {
 }
 
 .mega-panel--compact {
-  width: 280px;
+  width: min(280px, calc(100vw - 32px));
   padding: 18px;
 }
 
@@ -999,13 +1013,16 @@ input:focus-visible {
   font-family: var(--ucb-font-display);
   font-size: 11.5px;
   font-weight: 700;
-  background: var(--ucb-brand-tint);
-  color: var(--ucb-brand-deep);
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #E2E8F0;
 }
 
+/* Блакитно-синій бейдж прямого учасника замість оранжевого */
 .status-tag--direct {
-  background: var(--ucb-accent-copper-bg);
-  color: var(--ucb-accent-copper);
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
 }
 
 .system-card__body {
@@ -1860,9 +1877,9 @@ input:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Адаптивність (1024px, 768px, 576px, 375px)
+   Адаптивність (1180px, 960px, 768px, 560px, 380px та landscape)
    -------------------------------------------------------------------------- */
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .primary-nav {
     display: none;
   }
@@ -1902,35 +1919,70 @@ input:focus-visible {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  /* Прибираємо громіздку верхню 5-рядкову смугу зі sticky-хедера на мобільних */
+  .service-strip {
+    display: none;
+  }
+
+  html {
+    scroll-padding-top: 76px;
+  }
+
   .container {
     padding: 0 16px;
   }
 
-  .service-strip__inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
   .main-nav-bar__inner {
-    height: 64px;
+    height: 60px;
+    gap: 12px;
   }
 
+  /* Збереження точних пропорцій логотипа без стискання */
   .brand-logo img {
-    height: 32px;
+    height: auto;
+    max-height: 28px;
+    width: auto;
+    max-width: 156px;
+  }
+
+  .channels-menu {
+    position: static;
+  }
+
+  .channels-dropdown {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: calc(100% + 6px);
   }
 
   .btn-drawer-toggle__label {
     display: none;
   }
 
+  .btn-drawer-toggle {
+    width: 40px;
+    padding: 0;
+  }
+
+  /* Захист від авто-зуму iOS Safari на полях вводу */
+  .search-field__input,
+  .ui-input {
+    font-size: 16px;
+  }
+
+  .client-drawer {
+    width: min(420px, 100%);
+    height: 100dvh;
+  }
+
   .hero-section {
-    padding: 28px 0 44px;
+    padding: 24px 0 40px;
   }
 
   .section {
-    padding: 48px 0;
+    padding: 44px 0;
   }
 
   .milestones-grid,
@@ -1949,7 +2001,41 @@ input:focus-visible {
   .license-card,
   .principle-panel,
   .reputation-banner {
-    padding: 24px 20px;
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* На вузьких смартфонах (320px–560px) прибираємо кнопку «Канали» з хедера, щоб логотип і кнопки дихали вільно */
+  .channels-menu {
+    display: none;
+  }
+
+  .brand-logo img {
+    max-height: 26px;
+    max-width: 175px;
+  }
+
+  .header-actions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .scroll-top-btn {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo img {
+    max-height: 23px;
+    max-width: 155px;
+  }
+
+  .requisites-list > div {
+    flex-wrap: wrap;
+    gap: 4px 10px;
   }
 }
 
